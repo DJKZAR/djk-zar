@@ -1,5 +1,5 @@
-import { renderSectionHeading, renderTopHero } from "./layout.mjs";
-import { imageSource } from "./images.mjs";
+import { image as renderImage } from "./html.mjs";
+import { alternates, origin, renderSectionHeading, renderTopHero } from "./layout.mjs";
 
 const teams = [
   ["Dames", "3E KLASSE B", "Women’s team", "3RD CLASS B", "/assets/images/womens-team.webp"],
@@ -18,9 +18,9 @@ const copy = {
     hero: ["Spelers gezocht!", "Kom jij spelen bij de leukste club van Amsterdam?", "Doe mee aan een waterpolotraining"],
     intro: ["ONZE CLUB", "Waterpolo Amsterdam", "DJK-ZAR is een Amsterdamse waterpoloclub met een rijke historie. Zo werd voorloper D.J.K. <a href='/geschiedenis/'>zevenmaal op rij landskampioen</a> en speelden we vroeger in het Heiligewegbad, nu beter bekend als de Kalvertoren. Sinds 2018 richt onze club zich volledig op waterpolo. We hebben vijf herenteams verspreid over vier niveaus en één damesteam. Naast de sport draait onze club ook om gezelligheid."],
     features: [
-      ["Teamuitjes", "Naast de gezellige clubuitjes organiseren veel teams ook verschillende (internationale) uitjes.", "/assets/images/womens-team-amsterdam.avif"],
-      ["Wedstrijden", "Waterpolo Amsterdam, train doordeweek en speel in het weekend in het Mercatorbad in Amsterdam West.", "/assets/images/womens-team-and-mario.avif"],
-      ["Onze leden", "DJK-ZAR kent veel leden tussen de 25 en 45 jaar, waaronder veel oud-studenten.", "/assets/images/water-polo-champions.avif"]
+      ["Teamuitjes", "Naast de gezellige clubuitjes organiseren veel teams ook verschillende (internationale) uitjes.", "/assets/images/womens-team-amsterdam.jpg", "Speelsters van DJK-ZAR op een steiger in Amsterdam"],
+      ["Wedstrijden", "Waterpolo Amsterdam, train doordeweek en speel in het weekend in het Mercatorbad in Amsterdam West.", "/assets/images/womens-team-and-mario.jpg", "Het damesteam overlegt aan de rand van het zwembad"],
+      ["Onze leden", "DJK-ZAR kent veel leden tussen de 25 en 45 jaar, waaronder veel oud-studenten.", "/assets/images/water-polo-champions.jpg", "Spelers met de groen-witte DJK-ZAR-vlag"]
     ],
     testimonials: [
       ["Ik speel nu sinds 1 jaar bij DJK (hiervoor heb ik altijd bij het Y gespeeld) en het is een superleuk en jong team!", "Maud", "Dames 1"],
@@ -47,9 +47,9 @@ const copy = {
     hero: ["New players wanted!", "Join DJK-ZAR", "Join a water polo training session"],
     intro: ["OUR CLUB", "Water Polo Amsterdam", "DJK-ZAR is a water polo club in Amsterdam West with a rich history, including <a href='/en/history/'>seven consecutive Dutch national championships</a> won by predecessor D.J.K. We play at multiple levels with five men’s teams and one women’s team. Our home pool is one of the newest swimming pools in Amsterdam. It is well-equipped and easily accessible by bike, car, metro & tram.<br><br>We are always looking for new members to make our teams stronger! If you are interested in coaching or any other way to help our organization out you are more than welcome!"],
     features: [
-      ["Team outings", "Weekend away with your team. And at least 5 club events through the year!", "/assets/images/womens-team-amsterdam.avif"],
-      ["Competitions", "Water polo Amsterdam, train during the week & play at the weekends", "/assets/images/womens-team-and-mario.avif"],
-      ["Our members", "25 – 45 years, university background, working and living in Amsterdam", "/assets/images/water-polo-champions.avif"]
+      ["Team outings", "Weekend away with your team. And at least 5 club events through the year!", "/assets/images/womens-team-amsterdam.jpg", "DJK-ZAR players on a jetty in Amsterdam"],
+      ["Competitions", "Water polo Amsterdam, train during the week & play at the weekends", "/assets/images/womens-team-and-mario.jpg", "The women’s team in a huddle at the poolside"],
+      ["Our members", "25 – 45 years, university background, working and living in Amsterdam", "/assets/images/water-polo-champions.jpg", "Players holding the green and white DJK-ZAR flag"]
     ],
     testimonials: [
       ["DJK has always been my place to meet my friends and do fun stuff with them. But of course playing the game is also important...", "Wessel", "MEN’S 4 PLAYER"],
@@ -73,34 +73,30 @@ const copy = {
 };
 
 const styles = `<style>
-.home-intro,.home-teams-intro{display:grid;grid-template-columns:1fr 1.5fr;align-items:center;gap:80px;max-width:1000px;margin:auto;padding:110px 30px}.home-intro-copy{font-size:1.1em}.home-features{display:grid;grid-template-columns:repeat(3,1fr);max-width:1100px;margin:auto;padding:20px 25px 100px}.home-feature{display:contents;text-align:center}.home-feature img{width:100%;aspect-ratio:1;object-fit:cover}.home-feature div{display:grid;place-content:center;padding:25px}.home-feature h2{font-size:25px}.home-feature:nth-child(1) img{grid-area:1/1}.home-feature:nth-child(1) div{grid-area:1/2}.home-feature:nth-child(2) img{grid-area:1/3}.home-feature:nth-child(2) div{grid-area:2/1}.home-feature:nth-child(3) img{grid-area:2/2}.home-feature:nth-child(3) div{grid-area:2/3}.home-testimonials{display:grid;grid-template-columns:repeat(4,1fr);gap:35px;max-width:1100px;margin:auto;padding:65px 25px 120px}.home-quote{margin:0;font-size:14px;font-style:italic}.home-quote::before{content:'“';display:block;color:#bbb;font:60px Roboto;line-height:.7}.home-quote strong,.home-quote small{display:block;margin-top:12px}.home-quote small,.home-team .eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase}.home-teams-intro{padding-bottom:80px}.home-teams-intro .button{justify-self:start;text-transform:none}.home-team{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:90px;min-height:500px;padding:70px max(30px,calc((100% - 1100px)/2))}.home-team:nth-child(even){background:#f7f7f7}.home-team:nth-child(odd) img{order:-1}.home-team img{width:100%;height:330px;object-fit:cover}.home-team h3{font-size:36px}.home-instagram{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px;max-width:850px;margin:auto;padding:110px 30px}.instagram-logo{display:grid;place-items:center}.instagram-logo img{width:min(220px,55vw)}
+.home-intro,.home-teams-intro{display:grid;grid-template-columns:1fr 1.5fr;align-items:center;gap:80px;max-width:1000px;margin:auto;padding:110px 30px}.home-intro-copy{font-size:1.1em}.home-features{display:grid;grid-template-columns:repeat(3,1fr);max-width:1100px;margin:auto;padding:20px 25px 100px}.home-feature{display:contents;text-align:center}.home-feature img{width:100%;aspect-ratio:1/1;object-fit:cover}.home-feature div{display:grid;place-content:center;padding:25px}.home-feature h2{font-size:25px}.home-feature:nth-child(1) img{grid-area:1/1}.home-feature:nth-child(1) div{grid-area:1/2}.home-feature:nth-child(2) img{grid-area:1/3}.home-feature:nth-child(2) div{grid-area:2/1}.home-feature:nth-child(3) img{grid-area:2/2}.home-feature:nth-child(3) div{grid-area:2/3}.home-testimonials{display:grid;grid-template-columns:repeat(4,1fr);gap:35px;max-width:1100px;margin:auto;padding:65px 25px 120px}.home-quote{margin:0;font-size:14px;font-style:italic}.home-quote::before{content:'“';display:block;color:#bbb;font:60px Roboto;line-height:.7}.home-quote strong,.home-quote small{display:block;margin-top:12px}.home-quote small,.home-team .eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase}.home-teams-intro{padding-bottom:80px}.home-teams-intro .button{justify-self:start;text-transform:none}.home-team{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:90px;min-height:500px;padding:70px max(30px,calc((100% - 1100px)/2))}.home-team:nth-child(even){background:#f7f7f7}.home-team:nth-child(odd) img{order:-1}.home-team img{width:100%;height:330px;object-fit:cover}.home-team h3{font-size:36px}.home-instagram{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px;max-width:850px;margin:auto;padding:110px 30px}.instagram-logo{display:grid;place-items:center}.instagram-logo img{width:min(220px,55vw)}
 @media(min-width:601px) and (max-width:1024px){.home-testimonials{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.home-intro,.home-teams-intro{grid-template-columns:1fr;gap:35px;padding:65px 20px}.home-intro-copy{grid-template-columns:1fr;gap:20px}.home-features{display:block;padding:0 20px 50px}.home-feature{display:block}.home-feature img{height:auto;aspect-ratio:1}.home-testimonials{grid-template-columns:1fr;padding:45px 25px 70px}.home-team,.home-team:nth-child(n){grid-template-columns:1fr;gap:25px;min-height:0;padding:55px 20px}.home-team:nth-child(n) img{order:initial;height:auto}.home-team h3{font-size:30px}.home-instagram{grid-template-columns:1fr;gap:30px;padding:65px 20px}}
+@media(max-width:600px){.home-intro,.home-teams-intro{grid-template-columns:1fr;gap:35px;padding:65px 20px}.home-intro-copy{grid-template-columns:1fr;gap:20px}.home-features{display:block;padding:0 20px 50px}.home-feature{display:block}.home-feature img{height:auto;aspect-ratio:1/1}.home-testimonials{grid-template-columns:1fr;padding:45px 25px 70px}.home-team,.home-team:nth-child(n){grid-template-columns:1fr;gap:25px;min-height:0;padding:55px 20px}.home-team:nth-child(n) img{order:initial;height:auto}.home-team h3{font-size:30px}.home-instagram{grid-template-columns:1fr;gap:30px;padding:65px 20px}}
 </style>`;
 
 function render(c) {
   return `    ${renderTopHero({ image: "/assets/images/water-polo-hero.avif", title: c.hero[0], text: c.hero[1], href: c.lang === "nl-NL" ? "/speel-met-ons-mee/" : "/en/join-us/", label: c.hero[2], heading: false })}
     <section class="home-intro">${renderSectionHeading({ kicker: c.intro[0], title: c.intro[1], level: 1 })}<div class="home-intro-copy"><p>${c.intro[2]}</p></div></section>
-    <section class="home-features">${c.features.map(([title, text, image]) => `<article class="home-feature"><img ${imageSource(image, "(max-width: 600px) calc(100vw - 40px), (max-width: 1100px) calc((100vw - 50px) / 3), 350px")} alt="" loading="lazy" fetchpriority="low"><div><h2>${title}</h2><p>${text}</p></div></article>`).join("")}</section>
+    <section class="home-features">${c.features.map(([title, text, image, alt]) => `<article class="home-feature">${renderImage(image, alt, { sizes: "(max-width: 600px) calc(100vw - 40px), (max-width: 1100px) 32vw, 350px" })}<div><h2>${title}</h2><p>${text}</p></div></article>`).join("")}</section>
     <section class="home-testimonials" aria-label="${c.lang === "nl-NL" ? "Ervaringen van leden" : "Member experiences"}">${c.testimonials.map(([text, name, role]) => `<blockquote class="home-quote"><p>${text}</p><strong>${name}</strong><small>${role}</small></blockquote>`).join("")}</section>
     <section class="home-teams-intro">${renderSectionHeading({ kicker: "TEAMS", title: c.teamsTitle })}<div><p>${c.teamsText}</p><a class="button button-primary" href="${c.lang === "nl-NL" ? "/speel-met-ons-mee/" : "/en/join-us/"}">${c.join}</a></div></section>
-    <div class="home-team-list">${teams.map(([name, level, enName, enLevel, image], index) => { const english = c.lang === "en-GB"; return `<article class="home-team"><div><p class="eyebrow">${english ? enLevel : level}</p><h3>${english ? enName : name}</h3><p>${c.descriptions[index]}</p>${index === teams.length - 1 ? `<a class="button button-primary" href="${c.beginnerLink[0]}">${c.beginnerLink[1]}</a>` : ""}</div><img ${imageSource(image, "(max-width: 600px) calc(100vw - 40px), (max-width: 1160px) calc((100vw - 150px) / 2), 505px")} alt="${english ? enName : name}" loading="lazy" fetchpriority="low"></article>`; }).join("")}</div>
-    <section class="home-instagram">${renderSectionHeading({ kicker: c.instagram[0], title: c.instagram[1] })}<a class="instagram-logo" href="https://www.instagram.com/djkzaramsterdam/" rel="nofollow noopener" aria-label="${c.instagram[3]}"><img src="/assets/images/instagram-water-polo.avif" width="440" height="440" alt="" loading="lazy" fetchpriority="low"></a></section>`;
+    <div class="home-team-list">${teams.map(([name, level, enName, enLevel, image], index) => { const english = c.lang === "en-GB"; return `<article class="home-team"><div><p class="eyebrow">${english ? enLevel : level}</p><h3>${english ? enName : name}</h3><p>${c.descriptions[index]}</p>${index === teams.length - 1 ? `<a class="button button-primary" href="${c.beginnerLink[0]}">${c.beginnerLink[1]}</a>` : ""}</div>${renderImage(image, `DJK-ZAR ${english ? enName : name}`, { sizes: "(max-width: 600px) calc(100vw - 40px), (max-width: 1160px) calc(50vw - 75px), 505px" })}</article>`; }).join("")}</div>
+    <section class="home-instagram">${renderSectionHeading({ kicker: c.instagram[0], title: c.instagram[1] })}<a class="instagram-logo" href="https://www.instagram.com/djkzaramsterdam/" rel="nofollow noopener" aria-label="${c.instagram[3]}">${renderImage("/assets/images/instagram-water-polo.avif", "")}</a></section>`;
 }
 
 export function homepage(locale) {
   const c = copy[locale];
-  const en = locale === "en";
   return {
     route: c.route,
     lang: c.lang,
     title: c.title,
     description: c.description,
-    canonical: `https://www.djk-zar.nl${c.route}`,
-    alternates: [
-      { lang: "nl", href: "https://www.djk-zar.nl/" },
-      { lang: "en", href: "https://www.djk-zar.nl/en/water-polo-amsterdam/" }
-    ],
+    canonical: `${origin}${c.route}`,
+    alternates: alternates(copy.nl.route, copy.en.route),
     head: `${styles}  <link rel="preload" as="image" href="/assets/images/water-polo-hero.avif" fetchpriority="high">\n`,
     main: render(c)
   };

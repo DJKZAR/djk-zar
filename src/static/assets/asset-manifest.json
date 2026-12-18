@@ -905,7 +905,9 @@
       ],
       "alt": "Waterpolo Dames en Mario",
       "variants": [
-        "/assets/images/womens-team-and-mario.avif"
+        "/assets/images/womens-team-and-mario.avif",
+        "/assets/images/womens-team-and-mario-web-400.avif",
+        "/assets/images/womens-team-and-mario-web-672.avif"
       ],
       "files": [
         {
@@ -921,8 +923,36 @@
           "height": 716,
           "format": "avif",
           "bytes": 40846
+        },
+        {
+          "path": "/assets/images/womens-team-and-mario-web-400.avif",
+          "width": 400,
+          "height": 400,
+          "format": "avif",
+          "bytes": 16511
+        },
+        {
+          "path": "/assets/images/womens-team-and-mario-web-672.avif",
+          "width": 672,
+          "height": 672,
+          "format": "avif",
+          "bytes": 34301
         }
-      ]
+      ],
+      "optimization": {
+        "widths": [
+          400,
+          672
+        ],
+        "quality": 50,
+        "lossless": false,
+        "format": "avif",
+        "sourceSha256": "b872575157d6c1eacc6dd3f5e976ff3f32d88c4dfb444004f17437aa9b3cf3dc",
+        "files": [
+          "/assets/images/womens-team-and-mario-web-400.avif",
+          "/assets/images/womens-team-and-mario-web-672.avif"
+        ]
+      }
     },
     {
       "kind": "image",
@@ -937,7 +967,9 @@
       ],
       "alt": "Waterpolo Dames Amsterdam",
       "variants": [
-        "/assets/images/womens-team-amsterdam.avif"
+        "/assets/images/womens-team-amsterdam.avif",
+        "/assets/images/womens-team-amsterdam-web-400.avif",
+        "/assets/images/womens-team-amsterdam-web-672.avif"
       ],
       "files": [
         {
@@ -953,8 +985,36 @@
           "height": 1080,
           "format": "avif",
           "bytes": 64720
+        },
+        {
+          "path": "/assets/images/womens-team-amsterdam-web-400.avif",
+          "width": 400,
+          "height": 400,
+          "format": "avif",
+          "bytes": 13575
+        },
+        {
+          "path": "/assets/images/womens-team-amsterdam-web-672.avif",
+          "width": 672,
+          "height": 672,
+          "format": "avif",
+          "bytes": 30470
         }
-      ]
+      ],
+      "optimization": {
+        "widths": [
+          400,
+          672
+        ],
+        "quality": 50,
+        "lossless": false,
+        "format": "avif",
+        "sourceSha256": "47708890ac57f9ec84a3b599ab6138b048782a201123ae7532f80b89230eaaed",
+        "files": [
+          "/assets/images/womens-team-amsterdam-web-400.avif",
+          "/assets/images/womens-team-amsterdam-web-672.avif"
+        ]
+      }
     },
     {
       "kind": "image",
@@ -969,7 +1029,9 @@
       ],
       "alt": "Waterpolo Amsterdam Kampioen",
       "variants": [
-        "/assets/images/water-polo-champions.avif"
+        "/assets/images/water-polo-champions.avif",
+        "/assets/images/water-polo-champions-web-400.avif",
+        "/assets/images/water-polo-champions-web-672.avif"
       ],
       "files": [
         {
@@ -985,8 +1047,36 @@
           "height": 768,
           "format": "avif",
           "bytes": 52729
+        },
+        {
+          "path": "/assets/images/water-polo-champions-web-400.avif",
+          "width": 400,
+          "height": 400,
+          "format": "avif",
+          "bytes": 16882
+        },
+        {
+          "path": "/assets/images/water-polo-champions-web-672.avif",
+          "width": 672,
+          "height": 672,
+          "format": "avif",
+          "bytes": 37715
         }
-      ]
+      ],
+      "optimization": {
+        "widths": [
+          400,
+          672
+        ],
+        "quality": 50,
+        "lossless": false,
+        "format": "avif",
+        "sourceSha256": "308486caa5b0e81fe4b38461509c93e2a00a5ee89a5be9da930027acd8ca1eb7",
+        "files": [
+          "/assets/images/water-polo-champions-web-400.avif",
+          "/assets/images/water-polo-champions-web-672.avif"
+        ]
+      }
     },
     {
       "kind": "image",
@@ -1109,6 +1199,7 @@
       ],
       "alt": "waterpolo regels - Waterpolo Amsterdam - DJK-ZAR",
       "variants": [
+        "/assets/images/water-polo-rules-web-400.webp",
         "/assets/images/water-polo-rules-web-800.webp"
       ],
       "files": [
@@ -1120,6 +1211,13 @@
           "bytes": 201344
         },
         {
+          "path": "/assets/images/water-polo-rules-web-400.webp",
+          "width": 400,
+          "height": 200,
+          "format": "webp",
+          "bytes": 57942
+        },
+        {
           "path": "/assets/images/water-polo-rules-web-800.webp",
           "width": 800,
           "height": 400,
@@ -1129,6 +1227,7 @@
       ],
       "optimization": {
         "widths": [
+          400,
           800
         ],
         "quality": 82,
@@ -1136,6 +1235,7 @@
         "format": "webp",
         "sourceSha256": "322f99d6156529c37d08bd79ab94ed23197f81bb6915b42d54c8230f2d07259a",
         "files": [
+          "/assets/images/water-polo-rules-web-400.webp",
           "/assets/images/water-polo-rules-web-800.webp"
         ]
       }

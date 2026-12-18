@@ -1,10 +1,18 @@
-import { imageSource, imageUrl } from "./images.mjs";
+import { imageUrl } from "./images.mjs";
+import { escapeHtml as escape, image } from "./html.mjs";
 
-const escape = (value) => String(value)
-  .replaceAll("&", "&amp;")
-  .replaceAll('"', "&quot;")
-  .replaceAll("<", "&lt;")
-  .replaceAll(">", "&gt;");
+export const origin = "https://www.djk-zar.nl";
+export const alternates = (nl, en) => [
+  { lang: "nl", href: `${origin}${nl}` },
+  { lang: "en", href: `${origin}${en}` }
+];
+
+export function renderMap(en, className = "") {
+  const query = "Mercatorbad%2C%20Jan%20van%20Galenstraat%20315%2C%20Amsterdam";
+  const title = en ? "Map showing Mercatorbad" : "Kaart met Mercatorbad";
+  return `<a class="map-link" href="https://www.google.com/maps?q=${query}">${title}</a>
+    <iframe class="${className}" data-map-src="https://www.google.com/maps?q=${query}&amp;output=embed" title="${title}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+}
 
 const navigation = {
   nl: {
@@ -46,7 +54,7 @@ function renderNavigation(page, mobile = false) {
   const locale = page.lang.startsWith("en") ? "en" : "nl";
   const nav = navigation[locale];
   const other = (page.alternates || []).find(({ lang }) => locale === "en" ? lang.startsWith("nl") : lang.startsWith("en"));
-  const languageHref = other?.href?.replace("https://www.djk-zar.nl", "") || (locale === "en" ? "/" : "/en/water-polo-amsterdam/");
+  const languageHref = other?.href?.replace(origin, "") || (locale === "en" ? "/" : "/en/water-polo-amsterdam/");
   return `<nav${mobile ? ' id="mobile-menu"' : ""} class="${mobile ? "mobile-menu" : "desktop-menu"}" aria-label="${mobile ? (locale === "en" ? "Mobile navigation" : "Mobiele navigatie") : (locale === "en" ? "Main navigation" : "Hoofdnavigatie")}">
             ${link(nav.home, page.route)}
             ${submenu(nav.join[0], nav.joinLinks, page.route)}
@@ -71,13 +79,12 @@ function renderFooter(page) {
       <section><h2>${en ? "Training times" : "Trainingstijden"}</h2>
         ${trainingSchedule[en ? "en" : "nl"].map(([day, time]) => `<p><strong>${day}</strong><br>${time}</p>`).join("\n        ")}
       </section>
-      <section class="footer-location"><h2>${en ? "Location" : "Locatie"}</h2><p>Mercatorbad<br>Jan van Galenstraat 315<br>1056 CB Amsterdam</p><iframe src="https://www.google.com/maps?q=Mercatorbad%2C%20Jan%20van%20Galenstraat%20315%2C%20Amsterdam&amp;output=embed" title="${en ? "Map showing Mercatorbad" : "Kaart met Mercatorbad"}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
-      <section class="footer-links"><h2>Privacy</h2><a class="privacy-link" href="/assets/documents/privacy-verklaring-djkzar.pdf">${en ? "Privacy statement" : "Privacyverklaring"}</a><h2>Sponsor</h2><a href="https://ponghouseofping.nl/"><img ${imageSource("/assets/images/pong-footer.webp")} alt="Pong House of Ping" loading="lazy"></a></section>
+      <section class="footer-location"><h2>${en ? "Location" : "Locatie"}</h2><p>Mercatorbad<br>Jan van Galenstraat 315<br>1056 CB Amsterdam</p>${renderMap(en)}</section>
+      <section class="footer-links"><h2>Privacy</h2><a class="privacy-link" href="/assets/documents/privacy-verklaring-djkzar.pdf">${en ? "Privacy statement" : "Privacyverklaring"}</a><h2>Sponsor</h2><a href="https://ponghouseofping.nl/">${image("/assets/images/pong-footer.webp", "Pong House of Ping")}</a></section>
     </div>
   </footer>`;
 }
 
-const origin = "https://www.djk-zar.nl";
 const socialImage = `${origin}/assets/images/djk-zar-social.png`;
 
 function renderSeo(page) {
@@ -104,7 +111,7 @@ export function renderPage(page) {
   for (const key of required) if (!page[key]) throw new Error(`${page.route || "Page"}: missing ${key}`);
   if (!("canonical" in page)) throw new Error(`${page.route}: missing canonical`);
 
-  const alternates = (page.alternates || [])
+  const alternateLinks = (page.alternates || [])
     .map(({ lang, href }) => `  <link rel="alternate" hreflang="${escape(lang)}" href="${escape(href)}">`)
     .join("\n");
   const en = page.lang.startsWith("en");
@@ -116,31 +123,38 @@ export function renderPage(page) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#175541">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YNLVDLE9C0"></script>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/styles.css?v=22">
+  <link rel="preload" as="font" href="/assets/fonts/roboto-upright-variable-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="/assets/fonts/poppins-500-latin.woff2" type="font/woff2" crossorigin>
+  <!-- Queue analytics immediately, but do not compete with the first render. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-YNLVDLE9C0');
+    addEventListener('load', () => {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-YNLVDLE9C0';
+      document.head.append(tag);
+    }, { once: true });
   </script>
   <link rel="icon" type="image/png" href="/assets/images/favicon-96.png" sizes="96x96">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
   <title>${escape(page.title)}</title>
   <meta name="description" content="${escape(page.description)}">
-${page.canonical ? `  <link rel="canonical" href="${escape(page.canonical)}">\n` : ""}${alternates}${alternates ? "\n" : ""}  <link rel="stylesheet" href="/styles.css?v=21">
-${renderSeo(page)}</head>
+${page.canonical ? `  <link rel="canonical" href="${escape(page.canonical)}">\n` : ""}${alternateLinks}${alternateLinks ? "\n" : ""}${renderSeo(page)}</head>
 <body>
   <a class="skip-link" href="#main">${en ? "Skip to the content" : "Ga naar de inhoud"}</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="site-logo" href="${nav.home[1]}" aria-label="DJK-ZAR home"><img src="/assets/images/djk-zar-logo.png" width="800" height="300" alt=""></a>
+      <a class="site-logo" href="${nav.home[1]}" aria-label="DJK-ZAR home">${image("/assets/images/djk-zar-logo.png", "", { sizes: "(max-width: 1200px) 235px, 301px", priority: true })}</a>
       ${renderNavigation(page)}
       ${link(nav.contact, page.route, "button contact-button")}
-      <div class="mobile-nav">
-        <button class="menu-toggle" type="button" data-open-label="${en ? "Open menu" : "Menu openen"}" data-close-label="${en ? "Close menu" : "Menu sluiten"}" aria-label="${en ? "Open menu" : "Menu openen"}" aria-controls="mobile-menu" aria-expanded="false"><span aria-hidden="true">☰</span></button>
+      <details class="mobile-nav">
+        <summary class="menu-toggle" data-open-label="${en ? "Open menu" : "Menu openen"}" data-close-label="${en ? "Close menu" : "Menu sluiten"}" aria-label="${en ? "Open menu" : "Menu openen"}" aria-controls="mobile-menu"><span aria-hidden="true">☰</span></summary>
         ${renderNavigation(page, true)}
-      </div>
+      </details>
     </div>
   </header>
   ${page.route === nav.contact[1] ? "" : `<a class="mobile-training-link" href="${nav.contact[1]}"><span>${en ? "Join a training?" : "Keertje meetrainen?"}</span><span class="mobile-training-arrow" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2 6h8M7 3l3 3-3 3"/></svg></span></a>`}
@@ -148,7 +162,7 @@ ${renderSeo(page)}</head>
 ${page.main}
   </main>
   ${renderFooter(page)}
-  <script src="/navigation.js?v=11" defer></script>
+  <script src="/navigation.js?v=12" defer></script>
 ${page.script ? `  <script src="${escape(page.script)}" defer></script>\n` : ""}</body>
 </html>
 `;

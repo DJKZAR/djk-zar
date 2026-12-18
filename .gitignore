@@ -1,5 +1,6 @@
 # Generated output
 /dist/
+/node_modules/
 
 # Locally managed FTP content, deployed separately without build or audit checks
 /tournament/

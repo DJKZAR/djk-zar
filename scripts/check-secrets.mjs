@@ -1,8 +1,7 @@
-import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 
-const files = execFileSync("git", ["ls-files", "-z"]).toString().split("\0").filter(Boolean);
+const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "-z"]).toString().split("\0").filter(Boolean);
 const patterns = [
   /-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----/,
   /\bAKIA[0-9A-Z]{16}\b/,
@@ -17,8 +16,14 @@ const excluded = [".env.deploy.example", "scripts/check-secrets.mjs"];
 for (const file of files) {
   if (excluded.includes(file) || file.startsWith(".agents/skills/playwright-cli/")) continue;
   let content;
-  try { content = await readFile(file, "utf8"); } catch { continue; }
-  for (const pattern of patterns) assert.doesNotMatch(content, pattern, `${file}: possible credential detected`);
+  try {
+    content = await readFile(file, "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT") continue; // Tracked deletion.
+    throw error;
+  }
+  // Never include matched content in assertion output or CI logs.
+  if (patterns.some((pattern) => pattern.test(content))) throw new Error(`${file}: possible credential detected`);
 }
 
-console.log(`Secret scan passed (${files.length} tracked files)`);
+console.log(`Secret scan passed (${files.length} tracked or non-ignored files)`);

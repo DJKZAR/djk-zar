@@ -45,9 +45,11 @@ SEO failures block task completion.
 
 ## 4. Verify
 
-1. Run `npm run check`.
-2. Check headings, links, alt text, title, description, canonical, `hreflang`, social metadata, JSON-LD, sitemap membership, redirects, and HTTP status behavior affected by the task.
-3. For substantial page work, validate generated HTML with the W3C Nu validator when network access permits.
+1. Run `npm run qa`. It includes `npm run check` and a local HTTP crawl of all generated documents.
+2. Review headings, link text, alt text and language parity. Check image crops and loading priority in a browser.
+3. Test navigation with the keyboard and without JavaScript. Check narrow screens and both sides of changed breakpoints.
+4. For substantial page work, validate only the generated `.html` files with the Nu HTML Checker.
+5. For performance or release audits, follow the Lighthouse instructions in `README.md`. Inspect every route, including utility pages. Preserve intentional `noindex` directives. Record browser and Lighthouse versions, scores, and unresolved diagnostics. Never commit raw reports.
 
 ## 5. Finish
 
